@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catch My Heart 💖 - For My Baby</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-content">
+            <div class="loading-heart">💖</div>
+            <div class="loading-title">Loading Love...</div>
+            <div class="loading-bar-bg">
+                <div class="loading-bar-fill" id="loadingBarFill"></div>
+            </div>
+            <div class="loading-message" id="loadingMessage">Preparing hearts for my baby...</div>
+        </div>
+    </div>
+
+    <!-- Pixel Stars Layer -->
+    <div class="pixel-stars" id="pixelStars"></div>
+
+    <!-- Pixel Clouds Layer -->
+    <div class="pixel-clouds" id="pixelClouds"></div>
+
+    <!-- Bokeh Particles Layer -->
+    <div class="bokeh-container" id="bokehContainer"></div>
+
+    <!-- Floating Petals Background -->
+    <div class="petals-container" id="petalsContainer"></div>
+
+    <!-- Background Hearts -->
+    <div class="bg-hearts" id="bgHearts"></div>
+
+    <!-- Light Rays -->
+    <div class="light-rays" id="lightRays"></div>
+
+    <!-- Main Game Container -->
+    <div id="game-container">
+        <!-- Retro Intro Screen -->
+        <div class="cinematic-intro" id="cinematicIntro">
+            <div class="intro-content">
+                <div class="intro-heart">💖</div>
+                <div class="intro-title fade-in-1">Press Start to Begin<br>Our Love Story 💞</div>
+                <div class="intro-subtitle fade-in-2">
+                    A PIXEL LOVE ADVENTURE<br>
+                    BY GENREI FOR MY BABY
+                </div>
+                <button class="intro-start-btn fade-in-3" onclick="skipIntro()">
+                    <span class="btn-glow"></span>
+                    ▶ START
+                </button>
+            </div>
+        </div>
+
+        <!-- Game Canvas -->
+        <canvas id="gameCanvas"></canvas>
+
+        <!-- Game UI -->
+        <div class="game-ui" id="gameUI" style="display: none;">
+            <!-- Heart Meter (Visual Progress Bar) -->
+            <div class="heart-meter-container">
+                <div class="heart-meter-label">Love Meter 💖</div>
+                <div class="heart-meter-bg">
+                    <div class="heart-meter-fill" id="heartMeterFill"></div>
+                    <div class="heart-meter-text" id="heartMeterText">0 / 10</div>
+                </div>
+            </div>
+            
+            <!-- Combo Counter -->
+            <div class="combo-counter" id="comboCounter" style="display: none;">
+                <div class="combo-text">COMBO</div>
+                <div class="combo-number" id="comboNumber">0x</div>
+            </div>
+        </div>
+
+        <!-- Floating Message Popup -->
+        <div class="message-popup" id="messagePopup"></div>
+
+        <!-- Victory Screen -->
+        <div class="victory-screen" id="victoryScreen">
+            <!-- Confetti Layer -->
+            <canvas id="confettiCanvas" class="confetti-canvas"></canvas>
+            
+            <div class="victory-content">
+                <div class="victory-heart-expand">💖</div>
+                <div class="victory-text-1">You've reached my heart</div>
+                <div class="victory-text-2">No matter the level, I'll always love you.</div>
+                <div class="victory-signature">– Genrei 💖</div>
+                <div class="victory-sparkles" id="victorySparkles"></div>
+                <div class="victory-buttons">
+                    <button class="victory-btn" onclick="showLoveLetter()">
+                        💌 Read My Letter
+                    </button>
+                    <button class="victory-btn" onclick="restartGame()">
+                        💞 Play Again
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Love Letter Modal -->
+        <div class="love-letter" id="loveLetter">
+            <div class="letter-content">
+                <div class="letter-envelope">💌</div>
+                <div class="letter-title">My Love Letter</div>
+                <div class="letter-text">
+                    <p><strong>Baby,</strong></p>
+                    <p>I made this for you because you deserve something as special as you are.</p>
+                    <p>You've caught my heart — not just in this game, but in real life.</p>
+                    <p>Every day with you is a blessing. Your smile lights up my world, and your love gives me strength.</p>
+                    <p>Thank you for being mine, for loving me, for choosing me.</p>
+                    <p><strong>I love you endlessly. 💖</strong></p>
+                    <p style="text-align: right; margin-top: 30px;">
+                        <em>Forever yours,<br>Genrei ❤️</em>
+                    </p>
+                </div>
+                <button class="close-letter" onclick="closeLetter()">Close 💕</button>
+            </div>
+        </div>
+
+        <!-- Secret Achievement Notification -->
+        <div class="achievement-popup" id="achievementPopup">
+            <div class="achievement-content">
+                <div class="achievement-icon">🏆</div>
+                <div class="achievement-title" id="achievementTitle">Achievement Unlocked!</div>
+                <div class="achievement-text" id="achievementText"></div>
+            </div>
+        </div>
+
+        <!-- Post-Credits Scene (Secret) -->
+        <div class="post-credits" id="postCredits" style="display: none;">
+            <div class="credits-content">
+                <div class="credits-heart">💖</div>
+                <div class="credits-title">You played it again... 🥹</div>
+                <div class="credits-message">
+                    <p>That means the world to me.</p>
+                    <p>Every time you play this, remember:</p>
+                    <p><strong>I made this because I love you.</strong></p>
+                    <p><strong>I'll love you today, tomorrow, and always.</strong></p>
+                    <p style="margin-top: 30px; font-size: 24px;">💕 Forever 💕</p>
+                </div>
+                <button class="credits-close" onclick="closeCredits()">❤️</button>
+            </div>
+        </div>
+
+        <!-- Music Toggle with Pulse -->
+        <button class="music-toggle" id="musicToggle" onclick="toggleMusic()">
+            <span class="music-icon">🎵</span>
+        </button>
+
+        <!-- Pause Overlay -->
+        <div class="pause-overlay" id="pauseOverlay" style="display: none;">
+            <div class="pause-message">You make my heart pause too 🥹</div>
+            <button class="resume-btn" onclick="resumeGame()">Resume 💕</button>
+        </div>
+    </div>
+
+    <!-- Audio Elements -->
+    <audio id="bgMusic" loop>
+        <source src="Stephen_Sanchez_-_Until_I_Found_You.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Sound Effects (using Web Audio API for synthetic sounds) -->
+    <script src="game.js"></script>
+</body>
+</html>
